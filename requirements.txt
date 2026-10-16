@@ -1,0 +1,3 @@
+# Core analysis dependencies; refine after validating the first CFPB export.
+pandas>=2.2,<3
+duckdb>=1.1,<2
