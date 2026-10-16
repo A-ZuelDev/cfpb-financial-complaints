@@ -1,0 +1,123 @@
+# CFPB Financial Complaints & Risk Intelligence
+
+**Status:** In Development  
+**Planned project period:** October 19–December 20, 2026  
+**Target portfolio publication:** December 20, 2026
+
+## Overview
+
+This project investigates publicly reported credit-card complaints in the U.S. Consumer Financial Protection Bureau (CFPB) Consumer Complaint Database. It aims to identify trends, recurring consumer-reported issues, response patterns, and potential operational areas for further investigation. The project is designed as a reproducible analytics case study using Python, SQL, and Power BI.
+
+**No analytical findings have been established yet.** This repository is in its foundation phase; data acquisition and validation are pending.
+
+## Business problem and stakeholder
+
+A **hypothetical Director of Customer Experience & Complaint Operations at a U.S. credit-card issuer** wants to prioritize operational reviews and understand how publicly reported complaint themes and response outcomes change over time. Analyses will support *investigation priorities*, not allegations of misconduct or causal claims.
+
+### Research questions
+
+1. How has the volume of published credit-card complaints changed over time?
+2. Which issue and sub-issue categories are most common, and how has their composition changed?
+3. How do published complaint counts and issue profiles vary across reported companies, without treating counts as market-adjusted risk?
+4. How do company response categories vary by issue and period?
+5. What proportion of complaints are recorded as having timely responses, and where do patterns warrant closer review?
+
+## Data source and attribution
+
+**Source:** Consumer Financial Protection Bureau (CFPB), [Consumer Complaint Database](https://www.consumerfinance.gov/data-research/consumer-complaints/).  
+**Documentation:** [CFPB database/API field reference](https://cfpb.github.io/api/ccdb/fields.html).
+
+The intended analysis window is **January 1, 2024 through August 31, 2026**, restricted to credit-card-related complaints. The exact product values, columns, date coverage, and workable extraction method will be verified from a real export before full acquisition.
+
+Download official complaint records using CFPB's public database filters and CSV export. If an export is too large, partition the requested window into smaller date ranges, then document and verify coverage and duplicates when consolidating. Save original downloaded CSV files under `data/raw/`, which is ignored by Git. Maintain a data manifest (source link, filter settings, download date, file counts, and validation notes) in `data/README.md` or later documentation. See [data instructions](data/README.md).
+
+## Approved project scope
+
+- **Product:** Credit-card-related complaint records (precise category values pending sample validation)
+- **Period:** January 2024–August 2026 (subject to dataset validation)
+- **Measures:** Published complaint volume, issue/sub-issue composition, company response categories, and CFPB timely-response indicators
+- **Methods:** Data-quality assessment, descriptive analysis, appropriate time-period and proportion comparisons
+- **Deliverables:** Reproducible Python and DuckDB SQL, a one-page Power BI dashboard, a 1–2-page executive brief, and documentation
+
+Out of scope for the initial release: predictive models, narrative sentiment analysis, misconduct rankings, market-share-adjusted institution risk scores, and automated refresh infrastructure.
+
+## Technical architecture
+
+1. **CFPB CSV export** → obtain source records and record acquisition parameters.
+2. **Python / pandas** → profile, validate, clean, and document the analytical dataset.
+3. **DuckDB / SQL** → reproducible complaint, issue, response, and timeliness aggregations.
+4. **Power BI** → interactive stakeholder-facing dashboard built from reviewed aggregates/cleaned data.
+5. **Markdown / GitHub** → methods, decisions, executive recommendations, screenshots, and project narrative.
+
+```text
+.
+├── README.md
+├── PORTFOLIO_STATE.md
+├── requirements.txt
+├── data/README.md
+├── src/
+├── notebooks/
+├── sql/
+├── powerbi/
+├── assets/
+└── reports/
+```
+
+The project deliberately avoids a production database server, orchestration layer, and CI/CD during the MVP.
+
+## Planned outputs
+
+- Data acquisition and validation notes, including row counts, missingness, duplicate IDs, category checks, and date coverage
+- SQL queries and reproducible analysis of the five research questions
+- Power BI dashboard with useful date/category/company filters and consistently defined metrics
+- Executive brief with prioritized, evidence-supported next investigations and uncertainty
+- Portfolio-ready README and reviewed visual assets
+
+These are **planned**, not completed.
+
+## Reproducing the analysis
+
+**Current state:** The source data has not been downloaded or validated, and executable analysis scripts have not been implemented. The instructions below establish the environment only; running the full analysis is not yet possible.
+
+```bash
+python -m venv .venv
+# macOS/Linux:
+source .venv/bin/activate
+# Windows PowerShell:
+# .venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+**Next required step:** Retrieve a real CSV sample filtered to `Credit card` and January 1–31, 2024 from the official CFPB database; validate its columns, product values, date range, ID uniqueness, and missingness. Record the source and findings in the data notes. After that, extraction, cleaning, SQL, and Power BI reproduction steps will be added here as they are implemented and tested.
+
+Raw and processed datasets are intentionally excluded from version control; the published repository will document how to retrieve the public data instead of redistributing large local copies.
+
+## Dataset and inference limitations
+
+- Complaints are **consumer-submitted and published subject to CFPB criteria**; counts are not a population-representative measure of harm.
+- A complaint does **not** prove company misconduct, error, or a legal violation.
+- Complaint counts are not adjusted for each company's customer base, product usage, or market share, and must not be used as standalone relative-risk rankings.
+- Publication timing, processing, categorization, and revisions can affect observed comparisons; a retrieval snapshot and data-quality checks are necessary.
+- The timely-response field is a published indicator, **not a direct measure of customer satisfaction or exact time to final resolution**.
+- Partial-year comparisons must use aligned windows (for example, January–August 2026 versus January–August 2025), and analytical claims must distinguish observation from causal inference.
+- Availability and completeness of individual fields, including changes during 2026, will be validated from the acquired data.
+
+## Roadmap
+
+| Week | Dates (2026) | Planned milestone |
+| --- | --- | --- |
+| 1 | Oct 19–25 | Foundation, repository, official sample smoke test |
+| 2 | Oct 26–Nov 1 | Full-range acquisition and source inventory |
+| 3 | Nov 2–8 | Cleaning and documented data-quality checks |
+| 4 | Nov 9–15 | SQL aggregations and metric definitions |
+| 5 | Nov 16–22 | Exploratory analysis and candidate insights |
+| 6 | Nov 23–29 | Power BI minimum viable dashboard |
+| 7 | Nov 30–Dec 6 | Dashboard refinement and quality review |
+| 8 | Dec 7–13 | Executive analysis and recommendations |
+| 9 | Dec 14–20 | README, portfolio review, final publication |
+
+**Time budget:** approximately five hours per week. The project prioritizes a verified minimum viable deliverable over optional features.
+
+## Project tracking
+
+See [PORTFOLIO_STATE.md](PORTFOLIO_STATE.md) for the current milestone, verified work, blockers, and next action. Claims of completed work will be added only after real execution and review.
