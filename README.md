@@ -8,7 +8,7 @@
 
 This project investigates publicly reported credit-card complaints in the U.S. Consumer Financial Protection Bureau (CFPB) Consumer Complaint Database. It aims to identify trends, recurring consumer-reported issues, response patterns, and potential operational areas for further investigation. The project is designed as a reproducible analytics case study using Python, SQL, and Power BI.
 
-The December 18, 2026 snapshot contains 231,391 published complaints. The reproducible cleaning pipeline and first DuckDB dashboard metrics are verified. The first matched-period analysis, Power BI prototype, and executive brief are available for review.
+The December 18, 2026 snapshot contains 231,391 published complaints. The reproducible cleaning pipeline and first DuckDB dashboard metrics are verified. The first matched-period analysis, Power BI prototype, and executive brief are available for review. The [portfolio case study](reports/case_study.md) provides a concise overview for hiring reviewers.
 
 ## Business problem and stakeholder
 
@@ -98,6 +98,10 @@ python src/export_powerbi.py
 The two commands produce a complaint-level Parquet file and a grouped Power BI CSV under `data/processed/`. The count and timeliness totals reconcile across both files. Open [the Power BI project](powerbi/CFPB.pbip) following the [setup and check values](powerbi/README.md). Run [the follow-up SQL](sql/investigate_complaints.sql) in DuckDB from the repository root to reproduce the executive brief.
 
 Raw and processed datasets are intentionally excluded from version control; the published repository will document how to retrieve the public data instead of redistributing large local copies.
+
+### Run in Colab
+
+The [Colab notebook](notebooks/cfpb_colab.ipynb) reproduces the archived snapshot and regenerates the Power BI CSV on a CPU runtime. Open the notebook from the Colab starter download and upload its accompanying input ZIP when prompted. The notebook rebuilds the dataset, verifies five dashboard filter states, and reproduces the matched-period results. The output CSV is byte-identical to the verified workspace export. The Display and DAX checks still use Power BI Desktop.
 
 ## Dataset and inference limitations
 

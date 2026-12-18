@@ -36,6 +36,9 @@ Use public CFPB credit-card complaint data to identify trends, recurring consume
 - Completed the issue, month, and company follow-up. Independently reconciled all six analysis outputs against the raw snapshot. Checked the documented CFPB form effective dates and tested whether the results hold within comparable company-and-issue groups.
 - Drafted the [executive brief](reports/executive_brief.md) and created a monthly comparison chart. Added expected Power BI values for both individual slicers and their combined selection.
 
+- Completed the [portfolio case study](reports/case_study.md) using the verified data, scope, findings, and operational recommendation.
+- Executed all cells of the [Colab notebook](notebooks/cfpb_colab.ipynb) locally in IPython using the archived snapshot. All five dashboard totals passed, and the regenerated Power BI CSV matched the previous export byte for byte. The notebook and archived inputs are packaged for the user's Colab session.
+
 ## Data source validation status
 
 - Official source identified: https://www.consumerfinance.gov/data-research/consumer-complaints/
@@ -48,7 +51,7 @@ Use public CFPB credit-card complaint data to identify trends, recurring consume
 
 1. Validate the first Power BI Desktop page and measures against the unfiltered and January smoke-test totals.
 2. Capture the overview and combined-filter QA screenshots from Desktop after the checks pass.
-3. Review the executive brief, choose the lead portfolio finding, and finalize the case study and résumé bullet.
+3. Review the completed case study and select the résumé wording after confirming Desktop QA.
 4. Review and approve the draft PR and publication when ready.
 
 ## Methodological constraints
