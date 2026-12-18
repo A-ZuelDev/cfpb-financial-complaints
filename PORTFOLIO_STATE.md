@@ -1,7 +1,7 @@
 # CFPB Financial Complaints & Risk Intelligence — Portfolio State
 
 **State as of:** December 18, 2026  
-**Phase:** Power BI Desktop acceptance and portfolio review  
+**Phase:** Power BI Desktop acceptance and portfolio closeout  
 **Original publication target:** December 20, 2026 (revised milestone and publication dates pending)  
 **Time budget:** ~5 hours/week  
 **Overall status:** In Development
@@ -33,6 +33,9 @@ Use public CFPB credit-card complaint data to identify trends, recurring consume
 - Ran the first matched January–August comparison and independently reconciled every output with the source CSVs. See [first review](reports/first_review.md).
 - Authored an editable Power BI prototype with an overview page, model, measures, and slicers. Report definitions and field bindings were validated. Desktop rendering and interactive QA remain open.
 
+- Completed the issue, month, and company follow-up. Independently reconciled all six analysis outputs against the raw snapshot. Checked the documented CFPB form effective dates and tested whether the results hold within comparable company-and-issue groups.
+- Drafted the [executive brief](reports/executive_brief.md) and created a monthly comparison chart. Added expected Power BI values for both individual slicers and their combined selection.
+
 ## Data source validation status
 
 - Official source identified: https://www.consumerfinance.gov/data-research/consumer-complaints/
@@ -44,9 +47,9 @@ Use public CFPB credit-card complaint data to identify trends, recurring consume
 ## Pending work
 
 1. Validate the first Power BI Desktop page and measures against the unfiltered and January smoke-test totals.
-2. Check issue label comparability, concentration by month and company, and whether response shifts persist within comparable complaint groups.
-3. Refine the dashboard around stakeholder decisions and check filter behavior.
-4. Complete the executive brief, portfolio documentation, final review, and publication.
+2. Capture the overview and combined-filter QA screenshots from Desktop after the checks pass.
+3. Review the executive brief, choose the lead portfolio finding, and finalize the case study and résumé bullet.
+4. Review and approve the draft PR and publication when ready.
 
 ## Methodological constraints
 
@@ -59,7 +62,7 @@ Use public CFPB credit-card complaint data to identify trends, recurring consume
 
 ## Next development action
 
-Open and refresh the prepared Power BI Project in Desktop. Check the full snapshot and January 2024 filters against the expected values, then use the report to review which months and issue categories contributed to the reported timeliness change.
+Open and refresh the prepared Power BI Project in Desktop. Check the full snapshot, the individual slicers, and the combined January 2024 and Store credit card state. Record Desktop QA evidence, then review the executive brief against the live report before final publication.
 
 ## Repository initialization verification
 

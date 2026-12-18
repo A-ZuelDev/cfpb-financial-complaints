@@ -46,6 +46,11 @@ Timely Response Rate = DIVIDE([Timely Responses], [Known Timeliness])
 | --- | ---: | ---: | ---: | ---: |
 | All months | 231,391 | 229,863 | 231,391 | 99.34% |
 | January 2024 | 5,247 | 5,244 | 5,247 | 99.94% |
+| May 2026 | 7,920 | 7,747 | 7,920 | 97.82% |
+| Store credit card, all months | 25,686 | 25,332 | 25,686 | 98.62% |
+| Store credit card, January 2024 | 645 | 644 | 645 | 99.84% |
+
+In Desktop, clear both slicers before the all-months check. Test the month and sub-product slicers individually, then select January 2024 and Store credit card together. Verify that both cards and both charts respond. Clear both slicers before capturing the main report screenshot. Keep one additional screenshot showing the combined filter state as QA evidence, and record the Desktop version and any differences from the expected values.
 
 The CSV contains 52,623 aggregate rows across 32 months. Each aggregate matches an independent calculation from the four raw CSVs. Check the Desktop visuals and DAX measures against the table above after refreshing. Save the project after checking both filter states. You can also save a `.pbix` copy from Power BI Desktop.
 

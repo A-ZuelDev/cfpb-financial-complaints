@@ -16,6 +16,8 @@ The December 18, 2026 CFPB snapshot covers complaints received from January 2024
 
 ## Operational questions to investigate
 
+The [executive brief](executive_brief.md) records the follow-up by month, sub-issue, and reported company. It also compares response behavior within shared company-and-issue groups.
+
 1. **Purchase disputes.** Review the statement-purchase issue by sub-issue, month, and reported company. Check whether shifts in CFPB labels could explain part of the observed change before combining categories or drawing a trend conclusion.
 2. **Timeliness.** Identify the months and issue categories that contribute most to the increase in published untimely responses. For an issuer's own operational review, compare the public pattern with internal dispute intake, queue age, and response SLAs.
 3. **Response mix.** Check whether the shift in response categories persists within the same issue and company mix. This would separate changes in the composition of published complaints from changes within comparable groups.
