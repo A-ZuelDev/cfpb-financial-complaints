@@ -1,14 +1,14 @@
 # CFPB Financial Complaints & Risk Intelligence
 
 **Status:** In Development  
-**Planned project period:** October 19–December 20, 2026  
-**Target portfolio publication:** December 20, 2026
+**Current milestone:** Cleaning and documented data-quality checks  
+**Original publication target:** December 20, 2026 (revised date pending)
 
 ## Overview
 
 This project investigates publicly reported credit-card complaints in the U.S. Consumer Financial Protection Bureau (CFPB) Consumer Complaint Database. It aims to identify trends, recurring consumer-reported issues, response patterns, and potential operational areas for further investigation. The project is designed as a reproducible analytics case study using Python, SQL, and Power BI.
 
-**No analytical findings have been established yet.** This repository is in its foundation phase; data acquisition and validation are pending.
+The January acquisition smoke test and full-period source checks are complete. The December 18, 2026 snapshot contains 231,391 published complaints. Cleaning and business analysis are pending.
 
 ## Business problem and stakeholder
 
@@ -27,14 +27,14 @@ A **hypothetical Director of Customer Experience & Complaint Operations at a U.S
 **Source:** Consumer Financial Protection Bureau (CFPB), [Consumer Complaint Database](https://www.consumerfinance.gov/data-research/consumer-complaints/).  
 **Documentation:** [CFPB database/API field reference](https://cfpb.github.io/api/ccdb/fields.html).
 
-The intended analysis window is **January 1, 2024 through August 31, 2026**, restricted to credit-card-related complaints. The exact product values, columns, date coverage, and workable extraction method will be verified from a real export before full acquisition.
+The acquired data covers **January 1, 2024 through August 31, 2026** and uses CFPB’s exact `Credit card` product filter. Four filtered CSVs matched the website counts and passed initial schema, date, and identifier checks.
 
-Download official complaint records using CFPB's public database filters and CSV export. If an export is too large, partition the requested window into smaller date ranges, then document and verify coverage and duplicates when consolidating. Save original downloaded CSV files under `data/raw/`, which is ignored by Git. Maintain a data manifest (source link, filter settings, download date, file counts, and validation notes) in `data/README.md` or later documentation. See [data instructions](data/README.md).
+Download official complaint records using CFPB's public database filters and CSV export. If an export is too large, partition the requested window into smaller date ranges, then document and verify coverage and duplicates when consolidating. Save original downloaded CSV files under `data/raw/`, which is ignored by Git. The [data manifest](data/README.md) records search and CSV links, filters, retrieval times, row counts, checksums, and validation results.
 
 ## Approved project scope
 
-- **Product:** Credit-card-related complaint records (precise category values pending sample validation)
-- **Period:** January 2024–August 2026 (subject to dataset validation)
+- **Product:** `Credit card` complaint records in the acquired exports
+- **Period:** January 2024–August 2026
 - **Measures:** Published complaint volume, issue/sub-issue composition, company response categories, and CFPB timely-response indicators
 - **Methods:** Data-quality assessment, descriptive analysis, appropriate time-period and proportion comparisons
 - **Deliverables:** Reproducible Python and DuckDB SQL, a one-page Power BI dashboard, a 1–2-page executive brief, and documentation
@@ -73,11 +73,11 @@ The project deliberately avoids a production database server, orchestration laye
 - Executive brief with prioritized, evidence-supported next investigations and uncertainty
 - Portfolio-ready README and reviewed visual assets
 
-These are **planned**, not completed.
+The data acquisition and validation notes are available in the [data manifest](data/README.md). The SQL analysis, dashboard, executive brief, and portfolio assets remain planned.
 
 ## Reproducing the analysis
 
-**Current state:** The source data has not been downloaded or validated, and executable analysis scripts have not been implemented. The instructions below establish the environment only; running the full analysis is not yet possible.
+Use the [data manifest](data/README.md) to retrieve the raw files and run the CSV validator with Python 3.11 or later. The environment setup below prepares the project for cleaning and analysis.
 
 ```bash
 python -m venv .venv
@@ -88,7 +88,7 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-**Next required step:** Retrieve a real CSV sample filtered to `Credit card` and January 1–31, 2024 from the official CFPB database; validate its columns, product values, date range, ID uniqueness, and missingness. Record the source and findings in the data notes. After that, extraction, cleaning, SQL, and Power BI reproduction steps will be added here as they are implemented and tested.
+**Next step:** Build the reproducible cleaning step. Normalize missing values, preserve identifiers as text, and verify that the cleaned data reconciles to the source partition counts.
 
 Raw and processed datasets are intentionally excluded from version control; the published repository will document how to retrieve the public data instead of redistributing large local copies.
 
@@ -104,7 +104,7 @@ Raw and processed datasets are intentionally excluded from version control; the 
 
 ## Roadmap
 
-| Week | Dates (2026) | Planned milestone |
+| Week | Original dates (2026) | Planned milestone |
 | --- | --- | --- |
 | 1 | Oct 19–25 | Foundation, repository, official sample smoke test |
 | 2 | Oct 26–Nov 1 | Full-range acquisition and source inventory |

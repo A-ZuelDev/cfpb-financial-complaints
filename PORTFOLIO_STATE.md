@@ -1,8 +1,8 @@
 # CFPB Financial Complaints & Risk Intelligence — Portfolio State
 
-**State as of:** October 16, 2026  
-**Phase:** Week 1 — Foundation (scheduled to begin October 19, 2026)  
-**Target portfolio publication:** December 20, 2026  
+**State as of:** December 18, 2026  
+**Phase:** Cleaning and documented data-quality checks  
+**Original publication target:** December 20, 2026 (revised milestone and publication dates pending)  
 **Time budget:** ~5 hours/week  
 **Overall status:** In Development
 
@@ -12,7 +12,7 @@ Use public CFPB credit-card complaint data to identify trends, recurring consume
 
 ## Approved scope
 
-- Credit-card-related published complaints, January 2024–August 2026 (subject to validation)
+- Credit-card-related published complaints, January 2024–August 2026
 - Counts and trends, issue/sub-issue categories, company response categories, and timely-response indicators
 - Python/pandas for acquisition and data quality; DuckDB/SQL for metrics; Power BI for one-page dashboard
 - 1–2-page executive brief and professional GitHub documentation
@@ -24,25 +24,24 @@ Use public CFPB credit-card complaint data to identify trends, recurring consume
 - Personal GitHub repository created: [A-ZuelDev/cfpb-financial-complaints](https://github.com/A-ZuelDev/cfpb-financial-complaints).
 - GitHub reports the repository is **private** with default branch **main**; owner account has admin and push access.
 - Repository starter structure initialized with README, Python .gitignore, minimal dependencies, data provenance instructions, and placeholders for development directories.
-- No CFPB data acquisition, statistical analysis, dashboard, or executive findings are claimed.
+- Completed the January 2024 acquisition smoke test on December 18, 2026. Checked all 5,247 rows for schema, dates, product, valid unique IDs, and missingness.
+- Completed the full-period acquisition and source inventory on December 18, 2026. Four CFPB CSV partitions reconciled to 231,391 browser matches and 231,391 distinct complaint IDs. The raw CSVs were downloaded for validation and are excluded from version control.
+- Added a reusable Python CSV validator and recorded source and validation details. Business analysis and portfolio deliverables are pending.
 
 ## Data source validation status
 
 - Official source identified: https://www.consumerfinance.gov/data-research/consumer-complaints/
 - Documentation identified: https://cfpb.github.io/api/ccdb/fields.html
-- **Real source data acquired:** No
-- **Actual columns/product values/date coverage inspected:** No
-- **Counts, missingness, ID uniqueness, and field limitations validated:** No
-- Acquisition approach: official filtered CSV, partitioned if size limits require (unverified in practice)
+- [Data manifest](data/README.md) records the exact product and date filters, source URLs, file sizes, SHA-256 checksums, counts, schema, and missingness.
+- Source filters use `Product = Credit card` and inclusive `Date received` windows. Dates were checked in UTC.
+- The full snapshot passed date coverage, common-schema, and cross-partition ID uniqueness checks. Optional fields contain the literal `None`.
 
 ## Pending work
 
-1. **CFPB Data Acquisition Smoke Test** (first technical development task; NOT STARTED)
-2. Full-period data acquisition and provenance manifest
-3. Data-quality audit and reproducible cleaning
-4. DuckDB SQL measures and exploratory analysis
-5. Power BI dashboard and metric QA
-6. Executive brief, repository documentation, final portfolio review and publication
+1. Reproducible cleaning and analytical data-quality audit.
+2. DuckDB SQL measures and exploratory analysis.
+3. Power BI dashboard and metric QA.
+4. Executive brief, portfolio documentation, final review, and publication.
 
 ## Methodological constraints
 
@@ -55,7 +54,7 @@ Use public CFPB credit-card complaint data to identify trends, recurring consume
 
 ## Next development action
 
-**CFPB Data Acquisition Smoke Test — NOT STARTED.** Download and inspect an actual January 2024 credit-card complaint CSV sample; validate its columns, product values, date range, and basic data quality. Record extraction details and test results before expanding to full-period acquisition.
+Build and run a reproducible cleaning step over the four source partitions. Parse dates in UTC, convert the documented null markers, retain identifiers as text, and reconcile the cleaned row and unique-ID counts to the raw snapshot before defining metrics.
 
 ## Repository initialization verification
 
