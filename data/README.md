@@ -61,6 +61,14 @@ All four files had identical headers, complete UTC calendar-day coverage across 
 python src/validate_cfpb_csv.py data/raw/january-complaints.csv --start 2024-01-01 --end 2024-01-31 --expected-rows 5247
 ```
 
+## Cleaned snapshot and Power BI extract
+
+The four uploaded full-period browser exports contained the same complaint IDs and field values as their corresponding API exports. The January browser sample also matched its API export. Some browser files differed at the byte level, so the checksums above describe the recorded API files.
+
+The cleaning pipeline retained all 231,391 complaint IDs and preserved ZIP codes as text. Dates are parsed as UTC timestamps. The literal `None` and blank strings become nulls. The five optional-field null counts listed above matched the cleaned table.
+
+The DuckDB export grouped the complaints by received month, sub-product, issue, sub-issue, company, and company response. An independent calculation on the raw browser files reproduced all 52,623 aggregate rows. See [Power BI setup](../powerbi/README.md) for the report measures and check values.
+
 ## Attribution and limitations
 
 Source: Consumer Financial Protection Bureau, *Consumer Complaint Database*. The live database may revise counts, categories, or records after retrieval. Checksums identify the exact bytes of the recorded extraction. The published complaints are self-selected, and company counts lack denominators for comparing market-adjusted rates. The timely-response indicator measures timeliness under CFPB rules. The optional public-facing response and the response reported to the consumer are separate fields. CFPB documents that the filtered export dropped complaint narratives in September 2026.

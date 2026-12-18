@@ -1,14 +1,14 @@
 # CFPB Financial Complaints & Risk Intelligence
 
 **Status:** In Development  
-**Current milestone:** Cleaning and documented data-quality checks  
+**Current milestone:** Exploratory analysis and Power BI prototype  
 **Original publication target:** December 20, 2026 (revised date pending)
 
 ## Overview
 
 This project investigates publicly reported credit-card complaints in the U.S. Consumer Financial Protection Bureau (CFPB) Consumer Complaint Database. It aims to identify trends, recurring consumer-reported issues, response patterns, and potential operational areas for further investigation. The project is designed as a reproducible analytics case study using Python, SQL, and Power BI.
 
-The January acquisition smoke test and full-period source checks are complete. The December 18, 2026 snapshot contains 231,391 published complaints. Cleaning and business analysis are pending.
+The December 18, 2026 snapshot contains 231,391 published complaints. The reproducible cleaning pipeline and first DuckDB dashboard metrics are verified. Business analysis and report authoring are next.
 
 ## Business problem and stakeholder
 
@@ -73,11 +73,11 @@ The project deliberately avoids a production database server, orchestration laye
 - Executive brief with prioritized, evidence-supported next investigations and uncertainty
 - Portfolio-ready README and reviewed visual assets
 
-The data acquisition and validation notes are available in the [data manifest](data/README.md). The SQL analysis, dashboard, executive brief, and portfolio assets remain planned.
+The [data manifest](data/README.md) records the acquisition and cleaning checks. DuckDB provides the initial dashboard measures. Exploratory analysis, the dashboard, the executive brief, and portfolio assets are pending.
 
 ## Reproducing the analysis
 
-Use the [data manifest](data/README.md) to retrieve the raw files and run the CSV validator with Python 3.11 or later. The environment setup below prepares the project for cleaning and analysis.
+Use the four full-period CSVs in the [data manifest](data/README.md). Save them with the listed names under `data/raw/`. The separate January smoke test is already covered by the 2024 partition.
 
 ```bash
 python -m venv .venv
@@ -88,7 +88,14 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-**Next step:** Build the reproducible cleaning step. Normalize missing values, preserve identifiers as text, and verify that the cleaned data reconciles to the source partition counts.
+From the repository root in the activated environment:
+
+```bash
+python src/clean_complaints.py data/raw/cfpb-2024-01-01_2024-12-31.csv data/raw/cfpb-2025-01-01_2025-06-30.csv data/raw/cfpb-2025-07-01_2025-12-31.csv data/raw/cfpb-2026-01-01_2026-08-31.csv --start 2024-01-01 --end 2026-08-31 --expected-rows 231391
+python src/export_powerbi.py
+```
+
+The two commands produce a complaint-level Parquet file and a grouped Power BI CSV under `data/processed/`. The count and timeliness totals reconcile across both files. See the [Power BI setup and check values](powerbi/README.md) for the next step.
 
 Raw and processed datasets are intentionally excluded from version control; the published repository will document how to retrieve the public data instead of redistributing large local copies.
 
