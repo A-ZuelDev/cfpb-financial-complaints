@@ -1,7 +1,7 @@
 # CFPB Financial Complaints & Risk Intelligence — Portfolio State
 
 **State as of:** December 18, 2026  
-**Phase:** Exploratory analysis and Power BI prototype  
+**Phase:** Power BI Desktop acceptance and portfolio review  
 **Original publication target:** December 20, 2026 (revised milestone and publication dates pending)  
 **Time budget:** ~5 hours/week  
 **Overall status:** In Development
@@ -30,6 +30,9 @@ Use public CFPB credit-card complaint data to identify trends, recurring consume
 - Reconciled all five browser CSVs to the API snapshot by complaint ID and field values. The four complete partitions passed cleaning checks with 231,391 rows and unique IDs. The January smoke test was kept separate.
 - Implemented and independently verified the DuckDB complaint counts and timeliness numerators and denominators for 52,623 groups across 32 months. The Power BI import and DAX check values are documented in [Power BI setup](powerbi/README.md).
 
+- Ran the first matched January–August comparison and independently reconciled every output with the source CSVs. See [first review](reports/first_review.md).
+- Authored an editable Power BI prototype with an overview page, model, measures, and slicers. Report definitions and field bindings were validated. Desktop rendering and interactive QA remain open.
+
 ## Data source validation status
 
 - Official source identified: https://www.consumerfinance.gov/data-research/consumer-complaints/
@@ -41,7 +44,7 @@ Use public CFPB credit-card complaint data to identify trends, recurring consume
 ## Pending work
 
 1. Validate the first Power BI Desktop page and measures against the unfiltered and January smoke-test totals.
-2. Explore issue mix, monthly changes, and response categories. Verify candidate findings and compare matched months.
+2. Check issue label comparability, concentration by month and company, and whether response shifts persist within comparable complaint groups.
 3. Refine the dashboard around stakeholder decisions and check filter behavior.
 4. Complete the executive brief, portfolio documentation, final review, and publication.
 
@@ -56,7 +59,7 @@ Use public CFPB credit-card complaint data to identify trends, recurring consume
 
 ## Next development action
 
-Import the prepared CSV in Power BI Desktop, create the complaint and timely-response measures, and check the full snapshot and January 2024 filters. Use the verified report to choose an initial operational question for exploratory analysis.
+Open and refresh the prepared Power BI Project in Desktop. Check the full snapshot and January 2024 filters against the expected values, then use the report to review which months and issue categories contributed to the reported timeliness change.
 
 ## Repository initialization verification
 

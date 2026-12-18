@@ -1,14 +1,14 @@
 # CFPB Financial Complaints & Risk Intelligence
 
 **Status:** In Development  
-**Current milestone:** Exploratory analysis and Power BI prototype  
+**Current milestone:** Power BI Desktop acceptance and portfolio review  
 **Original publication target:** December 20, 2026 (revised date pending)
 
 ## Overview
 
 This project investigates publicly reported credit-card complaints in the U.S. Consumer Financial Protection Bureau (CFPB) Consumer Complaint Database. It aims to identify trends, recurring consumer-reported issues, response patterns, and potential operational areas for further investigation. The project is designed as a reproducible analytics case study using Python, SQL, and Power BI.
 
-The December 18, 2026 snapshot contains 231,391 published complaints. The reproducible cleaning pipeline and first DuckDB dashboard metrics are verified. Business analysis and report authoring are next.
+The December 18, 2026 snapshot contains 231,391 published complaints. The reproducible cleaning pipeline and first DuckDB dashboard metrics are verified. The first matched-period analysis and the Power BI prototype are ready for review.
 
 ## Business problem and stakeholder
 
@@ -73,7 +73,7 @@ The project deliberately avoids a production database server, orchestration laye
 - Executive brief with prioritized, evidence-supported next investigations and uncertainty
 - Portfolio-ready README and reviewed visual assets
 
-The [data manifest](data/README.md) records the acquisition and cleaning checks. DuckDB provides the initial dashboard measures. Exploratory analysis, the dashboard, the executive brief, and portfolio assets are pending.
+The [data manifest](data/README.md) records the acquisition and cleaning checks. DuckDB provides the initial dashboard measures. See the [first analysis](reports/first_review.md) and the [Power BI prototype setup](powerbi/README.md). Desktop acceptance, the executive brief, and portfolio assets are pending.
 
 ## Reproducing the analysis
 
@@ -95,7 +95,7 @@ python src/clean_complaints.py data/raw/cfpb-2024-01-01_2024-12-31.csv data/raw/
 python src/export_powerbi.py
 ```
 
-The two commands produce a complaint-level Parquet file and a grouped Power BI CSV under `data/processed/`. The count and timeliness totals reconcile across both files. See the [Power BI setup and check values](powerbi/README.md) for the next step.
+The two commands produce a complaint-level Parquet file and a grouped Power BI CSV under `data/processed/`. The count and timeliness totals reconcile across both files. Open [the Power BI project](powerbi/CFPB.pbip) following the [setup and check values](powerbi/README.md).
 
 Raw and processed datasets are intentionally excluded from version control; the published repository will document how to retrieve the public data instead of redistributing large local copies.
 

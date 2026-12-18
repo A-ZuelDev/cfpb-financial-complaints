@@ -1,6 +1,15 @@
 # Power BI report setup
 
-## Import the report data
+## Open the prototype in Power BI Desktop
+
+1. Download and extract the complete starter bundle through File Explorer. The report and semantic model folders must stay next to `CFPB.pbip`. If using the repository files, generate `data/processed/cfpb_powerbi.csv` first.
+2. Open `CFPB.pbip` in a current Power BI Desktop release. The model's CSV Path parameter defaults to `C:\CFPB\cfpb_powerbi.csv`. Either copy the supplied CSV there or set the parameter to the full path of your extracted CSV via **Home → Transform data ▼ → Edit parameters**.
+3. Select **Refresh**. If you changed the path, apply the change first. The overview page has complaint volume, timely-response rate, monthly volume, and counts by reported issue. It includes slicers for received month and credit-card sub-product.
+4. Verify both rows in the check table below. The source project was checked against the public report schemas and CSV field names. Desktop refresh and visual rendering are the acceptance check for this prototype.
+
+The steps below are also available for constructing the same measures and a report page directly from the CSV.
+
+## Import the report data manually
 
 Run the preparation commands in the [project README](../README.md) to generate `data/processed/cfpb_powerbi.csv`. You can also use the prepared CSV for the December 18, 2026 snapshot.
 
@@ -38,6 +47,6 @@ Timely Response Rate = DIVIDE([Timely Responses], [Known Timeliness])
 | All months | 231,391 | 229,863 | 231,391 | 99.34% |
 | January 2024 | 5,247 | 5,244 | 5,247 | 99.94% |
 
-The CSV contains 52,623 aggregate rows across 32 months. Each aggregate matches an independent calculation from the four raw CSVs. The Desktop visuals and DAX measures still need to be checked in the application using the table above. Save the report locally as a `.pbix` after checking both filter states.
+The CSV contains 52,623 aggregate rows across 32 months. Each aggregate matches an independent calculation from the four raw CSVs. Check the Desktop visuals and DAX measures against the table above after refreshing. Save the project after checking both filter states. You can also save a `.pbix` copy from Power BI Desktop.
 
 Use the timely-response measure to describe the published CFPB indicator. Compare complaint volumes across matched time windows, especially for 2026, which ends in August. Company complaint counts are suitable for describing the published data and prioritizing questions for investigation. Company size or exposure would be needed for risk comparisons.
