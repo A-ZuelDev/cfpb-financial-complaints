@@ -65,15 +65,16 @@ Out of scope for the initial release: predictive models, narrative sentiment ana
 
 The project deliberately avoids a production database server, orchestration layer, and CI/CD during the MVP.
 
-## Planned outputs
+## Deliverables and verification
 
-- Data acquisition and validation notes, including row counts, missingness, duplicate IDs, category checks, and date coverage
-- SQL queries and reproducible analysis of the five research questions
-- Power BI dashboard with useful date/category/company filters and consistently defined metrics
-- Executive brief with prioritized, evidence-supported next investigations and uncertainty
-- Portfolio-ready README and reviewed visual assets
+| Deliverable | Status |
+| --- | --- |
+| [Data acquisition and validation](data/README.md) | Four archived CSVs checked against the manifest. The export reconciles to 231,391 unique complaints across 32 months. |
+| [DuckDB analysis](reports/first_review.md) and [executive brief](reports/executive_brief.md) | Matched-period findings and sensitivity checks reproduced from the archived snapshot. |
+| [Portfolio case study](reports/case_study.md) | Start here for the business question, findings, and recommended operational follow-up. |
+| [Power BI report](powerbi/README.md) | All five filter states verified against the source data. Desktop screenshots confirm the full-snapshot KPI cards and the combined January 2024 store-card page filter. |
 
-The [data manifest](data/README.md) records the acquisition and cleaning checks. DuckDB provides the initial dashboard measures. See the [first analysis](reports/first_review.md) and the [Power BI prototype setup](powerbi/README.md). The [executive brief](reports/executive_brief.md) documents findings, sensitivity checks, and operational priorities. Desktop screenshots verified the full-snapshot KPI cards and the combined January 2024 store-card page filter. Live Desktop verification of the full-period trend and on-canvas slicers is pending.
+The remaining acceptance check is in Power BI Desktop. Refresh the updated project, verify that the trend shows all 32 months with both slicers cleared, then verify that both KPI cards and both charts respond to the on-canvas date and sub-product slicers.
 
 ## Reproducing the analysis
 
