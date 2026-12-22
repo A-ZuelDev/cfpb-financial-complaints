@@ -39,6 +39,8 @@ Use public CFPB credit-card complaint data to identify trends, recurring consume
 - Completed the [portfolio case study](reports/case_study.md) using the verified data, scope, findings, and operational recommendation.
 - Executed all cells of the [Colab notebook](notebooks/cfpb_colab.ipynb) locally in IPython using the archived snapshot. All five dashboard totals passed, and the regenerated Power BI CSV matched the previous export byte for byte. The notebook and archived inputs are packaged for the user's Colab session.
 
+- Verified the all-month KPI cards and the combined January 2024 store-card page filter from Power BI Desktop screenshots. Built a [data-backed preview](assets/cfpb_report_preview.png) showing the verified full-period trend and issue ranking.
+
 ## Data source validation status
 
 - Official source identified: https://www.consumerfinance.gov/data-research/consumer-complaints/
@@ -65,7 +67,7 @@ Use public CFPB credit-card complaint data to identify trends, recurring consume
 
 ## Next development action
 
-Open and refresh the prepared Power BI Project in Desktop. Check the full snapshot, the individual slicers, and the combined January 2024 and Store credit card state. Record Desktop QA evidence, then review the executive brief against the live report before final publication.
+Review the case study and executive brief for portfolio use. For live Desktop acceptance, restore the monthly chart across all periods and check the two report-canvas slicers against the recorded values.
 
 ## Repository initialization verification
 

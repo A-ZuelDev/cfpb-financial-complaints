@@ -6,6 +6,12 @@ A complaint operations lead needs to decide which workflows deserve an internal 
 
 **Scope:** 231,391 distinct published complaints received from January 2024 through August 2026. The analysis uses the exact CFPB product label `Credit card`. The primary year-over-year comparison uses January–August in both 2025 and 2026.
 
+## Report preview
+
+![Data-backed overview with 231,391 complaints, 99.34% timely, a 32-month trend, and the five leading issues](../assets/cfpb_report_preview.png)
+
+The preview was generated from the verified CFPB export. Power BI Desktop screenshots separately verify the all-month KPI cards and the combined January 2024 store-card page filter. The full monthly line and on-canvas slicers still need to be checked in Desktop.
+
 ## Analysis workflow
 
 | Stage | What the project does |
