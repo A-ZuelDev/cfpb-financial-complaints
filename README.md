@@ -1,6 +1,6 @@
 # CFPB Financial Complaints & Risk Intelligence
 
-**Status:** In Development  
+**Status:** Analysis and case study verified. Live Power BI interactions pending.  
 **Current milestone:** Power BI Desktop acceptance and portfolio closeout  
 **Original publication target:** December 20, 2026 (revised date pending)
 
@@ -8,7 +8,7 @@
 
 This project investigates publicly reported credit-card complaints in the U.S. Consumer Financial Protection Bureau (CFPB) Consumer Complaint Database. It aims to identify trends, recurring consumer-reported issues, response patterns, and potential operational areas for further investigation. The project is designed as a reproducible analytics case study using Python, SQL, and Power BI.
 
-The December 18, 2026 snapshot contains 231,391 published complaints. The reproducible cleaning pipeline and first DuckDB dashboard metrics are verified. The first matched-period analysis, Power BI prototype, and executive brief are available for review. The [portfolio case study](reports/case_study.md) provides a concise overview for hiring reviewers.
+The December 18, 2026 snapshot contains 231,391 published complaints. The reproducible cleaning pipeline and first DuckDB dashboard metrics are verified. Published complaints rose 10.3% across matched January–August windows from 2025 to 2026, while recorded timeliness declined from 99.71% to 98.40%. The executive brief and Power BI project are available for review. The [portfolio case study](reports/case_study.md) provides a concise overview for hiring reviewers.
 
 ## Business problem and stakeholder
 
@@ -73,7 +73,7 @@ The project deliberately avoids a production database server, orchestration laye
 - Executive brief with prioritized, evidence-supported next investigations and uncertainty
 - Portfolio-ready README and reviewed visual assets
 
-The [data manifest](data/README.md) records the acquisition and cleaning checks. DuckDB provides the initial dashboard measures. See the [first analysis](reports/first_review.md) and the [Power BI prototype setup](powerbi/README.md). The [executive brief](reports/executive_brief.md) documents findings, sensitivity checks, and operational priorities. Desktop acceptance and report screenshots are pending.
+The [data manifest](data/README.md) records the acquisition and cleaning checks. DuckDB provides the initial dashboard measures. See the [first analysis](reports/first_review.md) and the [Power BI prototype setup](powerbi/README.md). The [executive brief](reports/executive_brief.md) documents findings, sensitivity checks, and operational priorities. Desktop screenshots verified the full-snapshot KPI cards and the combined January 2024 store-card page filter. Live Desktop verification of the full-period trend and on-canvas slicers is pending.
 
 ## Reproducing the analysis
 
@@ -93,15 +93,16 @@ From the repository root in the activated environment:
 ```bash
 python src/clean_complaints.py data/raw/cfpb-2024-01-01_2024-12-31.csv data/raw/cfpb-2025-01-01_2025-06-30.csv data/raw/cfpb-2025-07-01_2025-12-31.csv data/raw/cfpb-2026-01-01_2026-08-31.csv --start 2024-01-01 --end 2026-08-31 --expected-rows 231391
 python src/export_powerbi.py
+python src/check_snapshot.py
 ```
 
-The two commands produce a complaint-level Parquet file and a grouped Power BI CSV under `data/processed/`. The count and timeliness totals reconcile across both files. Open [the Power BI project](powerbi/CFPB.pbip) following the [setup and check values](powerbi/README.md). Run [the follow-up SQL](sql/investigate_complaints.sql) in DuckDB from the repository root to reproduce the executive brief.
+The build produces a complaint-level Parquet file and a grouped Power BI CSV under `data/processed/`. The snapshot checker verifies the four archived API CSV hashes, independently reconciles each export group, and checks five report filter totals. A current CFPB download may differ from the recorded December 18 export. Use the archived inputs to reproduce this exact snapshot. Open [the Power BI project](powerbi/CFPB.pbip) following the [setup and check values](powerbi/README.md). Run [the follow-up SQL](sql/investigate_complaints.sql) in DuckDB from the repository root to reproduce the executive brief.
 
 Raw and processed datasets are intentionally excluded from version control; the published repository will document how to retrieve the public data instead of redistributing large local copies.
 
 ### Run in Colab
 
-The [Colab notebook](notebooks/cfpb_colab.ipynb) reproduces the archived snapshot and regenerates the Power BI CSV on a CPU runtime. Open the notebook from the Colab starter download and upload its accompanying input ZIP when prompted. The notebook rebuilds the dataset, verifies five dashboard filter states, and reproduces the matched-period results. The output CSV is byte-identical to the verified workspace export. The Display and DAX checks still use Power BI Desktop.
+The [Colab notebook](notebooks/cfpb_colab.ipynb) reproduces the archived snapshot and regenerates the Power BI CSV on a CPU runtime. Open the notebook from the Colab starter download and upload its accompanying input ZIP when prompted. The notebook rebuilds the dataset, verifies five dashboard filter states, and reproduces the matched-period results. The output CSV is byte-identical to the verified workspace export. Interactive filter checks use Power BI Desktop.
 
 ## Dataset and inference limitations
 
@@ -111,7 +112,7 @@ The [Colab notebook](notebooks/cfpb_colab.ipynb) reproduces the archived snapsho
 - Publication timing, processing, categorization, and revisions can affect observed comparisons; a retrieval snapshot and data-quality checks are necessary.
 - The timely-response field is a published indicator, **not a direct measure of customer satisfaction or exact time to final resolution**.
 - Partial-year comparisons must use aligned windows (for example, January–August 2026 versus January–August 2025), and analytical claims must distinguish observation from causal inference.
-- Availability and completeness of individual fields, including changes during 2026, will be validated from the acquired data.
+- The source manifest records audited missingness and the executive brief documents the form-version check. The October 2026 form update falls outside the comparison period.
 
 ## Roadmap
 

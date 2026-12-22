@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "1701ac210001bbbb0104",
   "position": {
-    "x": 756,
-    "y": 76,
+    "x": 1014,
+    "y": 22,
     "z": 4000,
-    "height": 53,
-    "width": 500,
+    "height": 107,
+    "width": 242,
     "tabOrder": 4000
   },
   "visual": {
@@ -34,8 +34,21 @@
         }
       }
     },
-    "visualContainerObjects": {
-      "title": [
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "header": [
         {
           "properties": {
             "show": {
@@ -49,21 +62,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Credit card sub-product'"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "objects": {
-      "data": [
-        {
-          "properties": {
-            "mode": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Dropdown'"
                 }
               }
             }

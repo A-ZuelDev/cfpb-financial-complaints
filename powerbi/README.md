@@ -5,7 +5,7 @@
 1. Download and extract the complete starter bundle through File Explorer. The report and semantic model folders must stay next to `CFPB.pbip`. If using the repository files, generate `data/processed/cfpb_powerbi.csv` first.
 2. Open `CFPB.pbip` in a current Power BI Desktop release. The model's CSV Path parameter defaults to `C:\CFPB\cfpb_powerbi.csv`. Either copy the supplied CSV there or set the parameter to the full path of your extracted CSV via **Home → Transform data ▼ → Edit parameters**.
 3. Select **Refresh**. If you changed the path, apply the change first. The overview page has complaint volume, timely-response rate, monthly volume, and counts by reported issue. It includes slicers for received month and credit-card sub-product.
-4. Verify both rows in the check table below. The source project was checked against the public report schemas and CSV field names. Desktop refresh and visual rendering are the acceptance check for this prototype.
+4. Verify the five rows in the check table below. The source project was checked against the public report schemas and CSV field names. Desktop refresh and visual rendering are the acceptance check for this prototype.
 
 The steps below are also available for constructing the same measures and a report page directly from the CSV.
 
@@ -49,6 +49,12 @@ Timely Response Rate = DIVIDE([Timely Responses], [Known Timeliness])
 | May 2026 | 7,920 | 7,747 | 7,920 | 97.82% |
 | Store credit card, all months | 25,686 | 25,332 | 25,686 | 98.62% |
 | Store credit card, January 2024 | 645 | 644 | 645 | 99.84% |
+
+### Desktop verification status
+
+Desktop screenshots verified the all-month KPI cards and the combined January 2024 store-card page filters. The updated source gives each on-canvas dropdown more room. Desktop verification of that layout and its interactions is pending.
+
+If the overview trend shows a single point with the baseline KPI cards, select the trend, then clear any month selection under **Filters on this visual**. Check that **Small multiples** is empty and the X-axis uses the raw `month` field. Use **Format visual → Callout values → Apply settings to → Complaints** and set **Display units** to **None** for the exact count. To test the canvas slicers without other filters affecting the results, clear both page-level filters first.
 
 In Desktop, clear both slicers before the all-months check. Test the month and sub-product slicers individually, then select January 2024 and Store credit card together. Verify that both cards and both charts respond. Clear both slicers before capturing the main report screenshot. Keep one additional screenshot showing the combined filter state as QA evidence, and record the Desktop version and any differences from the expected values.
 

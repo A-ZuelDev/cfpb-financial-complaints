@@ -1,10 +1,10 @@
 # CFPB Financial Complaints & Risk Intelligence — Portfolio State
 
-**State as of:** December 18, 2026  
+**State as of:** December 22, 2026  
 **Phase:** Power BI Desktop acceptance and portfolio closeout  
 **Original publication target:** December 20, 2026 (revised milestone and publication dates pending)  
 **Time budget:** ~5 hours/week  
-**Overall status:** In Development
+**Overall status:** Analysis and case study verified. Live Power BI acceptance pending.
 
 ## Project objective
 
@@ -31,15 +31,18 @@ Use public CFPB credit-card complaint data to identify trends, recurring consume
 - Implemented and independently verified the DuckDB complaint counts and timeliness numerators and denominators for 52,623 groups across 32 months. The Power BI import and DAX check values are documented in [Power BI setup](powerbi/README.md).
 
 - Ran the first matched January–August comparison and independently reconciled every output with the source CSVs. See [first review](reports/first_review.md).
-- Authored an editable Power BI prototype with an overview page, model, measures, and slicers. Report definitions and field bindings were validated. Desktop rendering and interactive QA remain open.
+- Authored an editable Power BI prototype with an overview page, model, measures, and slicers. Report definitions and field bindings were validated. The overview rendered in Desktop. The full-period line and on-canvas interactions still need a live check.
 
 - Completed the issue, month, and company follow-up. Independently reconciled all six analysis outputs against the raw snapshot. Checked the documented CFPB form effective dates and tested whether the results hold within comparable company-and-issue groups.
 - Drafted the [executive brief](reports/executive_brief.md) and created a monthly comparison chart. Added expected Power BI values for both individual slicers and their combined selection.
 
 - Completed the [portfolio case study](reports/case_study.md) using the verified data, scope, findings, and operational recommendation.
-- Executed all cells of the [Colab notebook](notebooks/cfpb_colab.ipynb) locally in IPython using the archived snapshot. All five dashboard totals passed, and the regenerated Power BI CSV matched the previous export byte for byte. The notebook and archived inputs are packaged for the user's Colab session.
+- Executed all cells of the [Colab notebook](notebooks/cfpb_colab.ipynb) locally in IPython using the archived snapshot. All five dashboard totals passed, and the regenerated Power BI CSV matched the previous export byte for byte. A fresh hosted Colab CPU run also verified all six cells and five aggregate checks.
 
 - Verified the all-month KPI cards and the combined January 2024 store-card page filter from Power BI Desktop screenshots. Built a [data-backed preview](assets/cfpb_report_preview.png) showing the verified full-period trend and issue ranking.
+
+- Added a snapshot checker for source checksums, all 52,623 export groups, and the five dashboard filter states. Rebuilt the CSV during the audit and matched the verified export byte for byte.
+- Increased the display area of both native dropdowns in the report source and documented Desktop recovery steps. The updated report source still needs live Desktop acceptance.
 
 ## Data source validation status
 
@@ -51,10 +54,8 @@ Use public CFPB credit-card complaint data to identify trends, recurring consume
 
 ## Pending work
 
-1. Validate the first Power BI Desktop page and measures against the unfiltered and January smoke-test totals.
-2. Capture the overview and combined-filter QA screenshots from Desktop after the checks pass.
-3. Review the completed case study and select the résumé wording after confirming Desktop QA.
-4. Review and approve the draft PR and publication when ready.
+1. Open the updated Power BI source on Windows and verify the full monthly line and individual and combined canvas slicer interactions.
+2. Review the draft PR and decide where to share the case study.
 
 ## Methodological constraints
 

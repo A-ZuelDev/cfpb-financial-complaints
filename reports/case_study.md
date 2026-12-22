@@ -19,7 +19,7 @@ The preview was generated from the verified CFPB export. Power BI Desktop screen
 | Acquire | Retrieves four date-bounded CFPB CSV partitions and records filters, retrieval dates, counts, and checksums. |
 | Validate and clean | Reconciles the source counts, verifies complete date coverage and unique complaint IDs, and preserves identifiers and ZIP codes as text. Normalizes published null markers and parses timestamps in UTC. |
 | Analyze | Uses DuckDB to calculate volumes, issue mix, and the share with recorded timely responses among complaints with a known indicator. Compares company-and-issue groups represented in both years to test sensitivity to changes in mix. |
-| Communicate | Produces a stakeholder brief, chart, Colab notebook, and an editable Power BI prototype. The CSV and SQL checks are complete. Power BI Desktop interaction and screenshots are pending. |
+| Communicate | Produces a stakeholder brief, chart, Colab notebook, and an editable Power BI prototype. The CSV and SQL checks and two Desktop KPI states are verified. Live slicer interaction remains open. |
 
 ## What the data showed
 

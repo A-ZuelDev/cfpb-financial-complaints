@@ -5,8 +5,8 @@
     "x": 756,
     "y": 22,
     "z": 3000,
-    "height": 47,
-    "width": 500,
+    "height": 107,
+    "width": 242,
     "tabOrder": 3000
   },
   "visual": {
@@ -34,8 +34,21 @@
         }
       }
     },
-    "visualContainerObjects": {
-      "title": [
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "header": [
         {
           "properties": {
             "show": {
@@ -49,21 +62,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Received month (UTC)'"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "objects": {
-      "data": [
-        {
-          "properties": {
-            "mode": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Dropdown'"
                 }
               }
             }
