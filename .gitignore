@@ -44,3 +44,7 @@ Thumbs.db
 *.swo
 *.tmp
 *.log
+
+# Power BI Desktop local state
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

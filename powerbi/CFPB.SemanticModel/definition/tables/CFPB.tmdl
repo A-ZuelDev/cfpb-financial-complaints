@@ -1,0 +1,76 @@
+table CFPB
+
+	measure 'Complaints' = SUM(CFPB[complaint_count])
+		formatString: #,0
+
+	measure 'Timely Responses' = SUM(CFPB[timely_count])
+		formatString: #,0
+
+	measure 'Known Timeliness' = SUM(CFPB[known_timeliness_count])
+		formatString: #,0
+
+	measure 'Timely Response Rate' = DIVIDE([Timely Responses], [Known Timeliness])
+		formatString: 0.00%
+
+	column month
+		dataType: dateTime
+		formatString: MMM yyyy
+		sourceColumn: month
+		summarizeBy: none
+
+	column sub_product
+		dataType: string
+		sourceColumn: sub_product
+		summarizeBy: none
+
+	column issue
+		dataType: string
+		sourceColumn: issue
+		summarizeBy: none
+
+	column sub_issue
+		dataType: string
+		sourceColumn: sub_issue
+		summarizeBy: none
+
+	column company
+		dataType: string
+		sourceColumn: company
+		summarizeBy: none
+
+	column company_response
+		dataType: string
+		sourceColumn: company_response
+		summarizeBy: none
+
+	column complaint_count
+		dataType: int64
+		sourceColumn: complaint_count
+		formatString: 0
+		summarizeBy: sum
+		isHidden
+
+	column timely_count
+		dataType: int64
+		sourceColumn: timely_count
+		formatString: 0
+		summarizeBy: sum
+		isHidden
+
+	column known_timeliness_count
+		dataType: int64
+		sourceColumn: known_timeliness_count
+		formatString: 0
+		summarizeBy: sum
+		isHidden
+
+	partition CFPB = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(#"CSV Path"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"sub_product", type text}, {"issue", type text}, {"sub_issue", type text}, {"company", type text}, {"company_response", type text}, {"complaint_count", Int64.Type}, {"timely_count", Int64.Type}, {"known_timeliness_count", Int64.Type}}, "en-US"),
+				Dates = Table.TransformColumns(Typed, {{"month", each Date.FromText(_, [Format = "yyyy-MM-dd", Culture = "en-US"]), type date}})
+			in
+				Dates
